@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Forzar modo claro y visibilidad total de textos en formularios */
+:root {
+    color-scheme: light;
+}
+
+input, select, textarea {
+    color: #0f172a !important; /* Texto negro/pizarra oscuro siempre visible */
+    background-color: #ffffff;
+}
+
+select option {
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #64748b !important; /* Gris medio para los ejemplos */
+    opacity: 1;
+}
+
+/* Mantener fondo esmeralda suave en entradas del simulador */
+input.border-emerald-400, 
+input.border-emerald-300,
+textarea.border-emerald-400 {
+    background-color: #f0fdf4 !important;
+    color: #0f172a !important;
+}
+
+/* Mantener fondo índigo suave en selectores del perfil */
+select.border-indigo-300 {
+    background-color: #eef2ff !important;
+    color: #1e1b4b !important;
+}
+
+/* Animaciones personalizadas del Simulador InnovaTecNM */
+.step-transition {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.toast-anim {
+    animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.node-pulse {
+    animation: nodePulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+@keyframes nodePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(29, 78, 216, 0); }
+}
